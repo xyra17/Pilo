@@ -1,0 +1,676 @@
+/* The rail supplies the page name. Keep the entire reading surface for the current view. */
+.journal-scroll {
+  --page-gutter: clamp(26px, 3.35vw, 56px);
+  --journal-button: var(--highlight);
+  --journal-on-button: white;
+  --journal-muted: color-mix(in srgb, var(--muted) 85%, var(--ink));
+  container-type: inline-size;
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 30%, transparent) transparent;
+  caret-color: var(--highlight);
+  overflow-x: hidden;
+  background: linear-gradient(155deg, var(--panel), var(--sky));
+}
+:root[data-theme='dusk'] .journal-scroll {
+  --journal-button: #99547f;
+}
+:root[data-theme='night'] .journal-scroll {
+  --journal-button: var(--accent);
+  --journal-on-button: #242039;
+}
+.journal-scroll ::selection {
+  background: var(--tint);
+  color: var(--ink);
+}
+.journal-scroll .page-wrap,
+.journal-scroll .book-column {
+  width: min(980px, 100% - var(--page-gutter) * 2);
+  min-height: 100%;
+  padding: 0;
+  margin-inline: auto;
+}
+.journal-scroll .page-wrap,
+.journal-page {
+  display: flex;
+  flex-direction: column;
+}
+.journal-page {
+  flex: 1;
+  min-width: 0;
+}
+.journal-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.journal-page :is(.journal-bar, .journal-scene, .journal-period) :is(.secondary, .primary) {
+  font-size: 13px;
+  padding: 0 15px;
+  min-height: 36px;
+  border-radius: 11px;
+  gap: 6px;
+  font-weight: 550;
+}
+.journal-page .primary {
+  color: var(--journal-on-button);
+  background: var(--journal-button);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--journal-button) 16%, transparent);
+}
+.journal-page .primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--journal-button) 88%, var(--ink));
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--journal-button) 23%, transparent);
+}
+
+/* A single line of navigation, with utility actions parked at its far end. */
+.journal-page .journal-bar {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--edge-light);
+  margin: 0 0 22px;
+}
+.journal-bar > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.journal-page .journal-bar:has(+ .journal-scene) {
+  margin-bottom: 0;
+}
+.journal-bar .tab-row {
+  min-width: 0;
+  margin: 0;
+  gap: clamp(16px, 3cqw, 32px);
+  border: 0;
+}
+.journal-bar .tab-row button {
+  padding: 0 1px;
+  height: 64px;
+  flex: none;
+  color: var(--journal-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.journal-bar .tab-row button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.journal-bar .tab-row button.selected {
+  color: var(--highlight);
+  font-weight: 600;
+}
+.journal-bar .tab-row button.selected::after {
+  height: 2px;
+}
+.journal-bar .tab-row button:hover,
+.journal-bar .journal-back:hover {
+  color: var(--highlight);
+}
+.journal-bar .journal-back {
+  color: var(--journal-muted);
+  width: 30px;
+  height: 30px;
+  margin-left: -6px;
+}
+.journal-bar .journal-back svg {
+  width: 17px;
+  height: 17px;
+}
+.journal-page .journal-bar > .actions {
+  margin-left: auto;
+  gap: 8px;
+}
+.journal-tool,
+.journal-routines > .trigger,
+.journal-ideas > .trigger {
+  height: 35px;
+  padding-inline: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 10px;
+  gap: 6px;
+  color: var(--journal-muted);
+}
+.journal-tool:hover,
+.journal-bar .trigger:hover,
+.journal-ideas .trigger:hover,
+.journal-ideas .trigger[aria-expanded='true'] {
+  color: var(--highlight);
+  background: var(--soft);
+}
+.journal-tool svg,
+.journal-routines .trigger svg,
+.journal-ideas .trigger svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* One scene, drawn all the way to the window edge. No text follows the artwork. */
+.journal-scene {
+  --warm: #fff4e9;
+  --cool: #fae0eb;
+  --pilo-x: 75%;
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 360px;
+  padding: 0 clamp(12px, 2.6cqw, 32px) 5vh;
+}
+.scene-growth {
+  --warm: #fffae9;
+  --cool: #e0f2ef;
+}
+.scene-reminders {
+  --warm: #fff9e5;
+  --cool: #f3e7fd;
+}
+.scene-goals {
+  --warm: #fff6ee;
+  --cool: #e4eafb;
+}
+.journal-landscape {
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+  overflow: hidden;
+  width: 100cqw;
+  bottom: 0;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(160deg, var(--warm), var(--cool));
+  mask-image: linear-gradient(transparent, black 70%);
+}
+.journal-sky {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  mask-image: linear-gradient(transparent, black 58%);
+}
+[data-theme='night'] .journal-landscape {
+  background: radial-gradient(ellipse at 76% 62%, #59567e, #292a48 60%, #23263e);
+}
+[data-theme='night'] .journal-sky {
+  opacity: 0.34;
+  mix-blend-mode: luminosity;
+}
+.journal-scene .journal-pilo {
+  position: absolute;
+  z-index: -1;
+  left: var(--pilo-x);
+  top: 47.5%;
+  width: 54%;
+  height: min(46vh, 32cqw);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.journal-pilo img {
+  filter: drop-shadow(0 12px 12px #5642681c);
+}
+.journal-pilo img:is([data-look='post'], [data-look='kite']) {
+  height: 94%;
+}
+.journal-scene .journal-pilo:not(.cloudy) {
+  height: min(33vh, 25cqw);
+}
+.journal-copy {
+  position: relative;
+  width: 51%;
+}
+.journal-copy h2 {
+  color: var(--ink);
+  text-wrap: balance;
+  font-size: clamp(23px, 3.25cqw, 32px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+}
+.journal-copy > p {
+  max-width: 26em;
+  margin: 10px 0 0;
+  line-height: 1.8;
+  font-size: 14px;
+  color: var(--journal-muted);
+  text-wrap: pretty;
+}
+.journal-copy > :is(button, .journal-inline, .journal-period, form) {
+  margin-top: 23px;
+}
+.journal-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.journal-ideas .popup {
+  min-width: 222px;
+}
+.journal-ideas .popup strong {
+  font-weight: 550;
+}
+.journal-ideas .popup small {
+  margin-top: 2px;
+  color: var(--journal-muted);
+}
+.journal-ideas .popup svg {
+  color: var(--highlight);
+}
+.journal-routines .popup {
+  width: 330px;
+}
+.journal-routines .popup p.caption {
+  margin: 0;
+  padding: 8px 12px 12px;
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.journal-routines .popup button {
+  font-size: 13px;
+  gap: 9px;
+}
+.journal-routines .popup button strong {
+  color: var(--highlight);
+}
+.journal-routines .popup button svg {
+  margin-left: auto;
+}
+.journal-routines .popup button span {
+  font-size: 12px;
+  color: var(--journal-muted);
+}
+.journal-page:not(:has(.journal-scene)) {
+  padding-bottom: 32px;
+}
+.journal-page :is(.filterbar, .memo-list, .memo-timeline) {
+  margin-top: 0;
+}
+.journal-page .filterbar {
+  margin-bottom: 16px;
+}
+.journal-page .memo-entry {
+  padding: 12px 19px;
+}
+.journal-page .memo-top .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+.journal-page .memo-core p {
+  margin: 4px 0;
+  line-height: 1.72;
+}
+.journal-page :is(.memo-list, .review, .book-list, .review-missing) {
+  border-radius: 16px;
+  border: 1px solid var(--edge-light);
+  box-shadow: var(--small-shadow);
+  background: var(--raised);
+}
+.journal-page .book-list {
+  margin-top: 0;
+  overflow: hidden;
+}
+.journal-page .goal-row,
+.journal-page .schedule-row {
+  padding: 17px 20px;
+}
+.journal-page .due-mark {
+  background: var(--tint);
+  padding: 8px;
+  border-radius: 12px;
+}
+.journal-page .due-mark.done {
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+}
+.journal-page .due-time strong {
+  font:
+    800 19px/1.45 Nunito,
+    sans-serif;
+}
+.journal-page .goal-text h3 {
+  font-weight: 600;
+}
+.journal-page .goal-text p {
+  overflow-wrap: anywhere;
+}
+.journal-page .goal-text .eyebrow {
+  font-size: 12px;
+}
+.journal-page .progress-part {
+  color: var(--highlight);
+  font-variant-numeric: tabular-nums;
+}
+.quick-times {
+  gap: 7px;
+}
+.quick-times button {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge-light);
+  border-radius: 11px;
+  min-height: 36px;
+  gap: 5px;
+  font-size: 13px;
+  padding-inline: 11px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px #56426909;
+}
+.quick-times button svg {
+  height: 16px;
+  width: 16px;
+  color: var(--highlight);
+}
+.quick-times button:last-child svg {
+  color: #c7771a;
+}
+.quick-times button:hover {
+  color: var(--highlight);
+  border-color: var(--accent);
+}
+.scene-reminders .journal-copy {
+  width: 55%;
+}
+.journal-period {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+.journal-period > .primary {
+  justify-self: end;
+}
+.journal-period .segments {
+  justify-self: start;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--field);
+}
+.journal-period .segments button {
+  padding: 5px 13px;
+  border-radius: 8px;
+  font-weight: 550;
+  color: var(--journal-muted);
+}
+.journal-period .segments button.selected {
+  color: var(--highlight);
+}
+.range-stepper,
+.range-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.range-stepper {
+  gap: 2px;
+}
+.range-stepper .icon-btn {
+  width: 32px;
+  height: 32px;
+}
+.range-stepper svg {
+  width: 16px;
+  height: 16px;
+}
+.range-date {
+  position: relative;
+  gap: 8px;
+  color: var(--ink);
+  min-width: 150px;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 550;
+  height: 34px;
+  padding: 0 8px;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.range-date svg {
+  color: var(--highlight);
+}
+.range-date:hover {
+  background: var(--tint);
+}
+.range-date:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.journal-period .range-date input[type='date'] {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+}
+.range-date input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.scene-growth .journal-copy {
+  width: 58%;
+}
+.scene-growth .journal-period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0;
+}
+.scene-growth .journal-period .segments {
+  background: var(--soft);
+}
+.scene-growth .journal-period .segments button {
+  padding-inline: 11px;
+}
+.scene-growth .journal-inline {
+  margin-top: 20px;
+}
+.journal-page .review-grid {
+  gap: 20px;
+}
+.journal-page .review-grid :is(.review, .review-missing) {
+  padding: 22px;
+}
+.journal-page .review .section-head h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.journal-page .review .section-head .caption {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.journal-page .review .section-head {
+  margin: 0 0 18px;
+}
+.review-missing .journal-inline {
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journal-scene .journal-pilo img {
+    animation: pilo-on-cloud 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  @keyframes pilo-on-cloud {
+    from {
+      transform: translateY(6px);
+      opacity: 0.82;
+    }
+  }
+}
+@container (max-width: 920px) {
+  .memory-page .journal-bar:has(.primary) .journal-tool span {
+    display: none;
+  }
+  .memory-page .journal-bar:has(.primary) .journal-tool {
+    width: 30px;
+    padding: 0;
+  }
+  .memory-page .journal-bar:has(.primary) .tab-row {
+    gap: clamp(14px, 2.3cqw, 22px);
+  }
+}
+@container (max-width: 780px) {
+  .journal-page .journal-bar {
+    gap: 10px;
+  }
+  .journal-bar .tab-row {
+    gap: 15px;
+  }
+  .journal-bar .tab-row button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .journal-copy > p {
+    font-size: 13px;
+  }
+  .journal-period {
+    grid-template-columns: auto 1fr auto;
+    gap: 6px;
+  }
+  .journal-period .segments button {
+    padding-inline: 10px;
+  }
+  .scene-growth .journal-period .segments button {
+    padding-inline: 8px;
+  }
+  .scene-growth .range-stepper {
+    gap: 0;
+  }
+  .scene-growth .range-date {
+    min-width: 0;
+    font-size: 13px;
+    padding: 0 3px;
+  }
+  .quick-times button {
+    padding-inline: 9px;
+  }
+}
+@container (max-width: 700px) {
+  .journal-page .journal-tool span {
+    display: none;
+  }
+  .journal-tool {
+    padding: 0;
+    width: 30px;
+  }
+  .journal-page .journal-period {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .journal-page > .journal-period .range-stepper {
+    order: 3;
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .range-date {
+    flex: 1;
+  }
+  .journal-copy {
+    width: 55%;
+  }
+  .journal-copy :is(.trigger, .primary) {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 780px) {
+  .journal-scroll {
+    --page-gutter: 20px;
+  }
+}
+@container (max-width: 600px) {
+  .journal-page .journal-bar {
+    gap: 5px;
+  }
+  .journal-page .journal-bar > .actions {
+    gap: 3px;
+  }
+  .journal-bar .tab-row button {
+    height: 50px;
+  }
+  .journal-page .journal-bar:has(.primary) .primary {
+    font-size: 0;
+    gap: 0;
+    width: 34px;
+    padding: 0;
+    min-height: 34px;
+  }
+  .journal-scene {
+    padding: clamp(36px, 8vh, 82px) 0 235px;
+    align-items: flex-start;
+    min-height: 520px;
+  }
+  .journal-scene .journal-copy {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 413px;
+  }
+  .journal-copy > :is(form, button, .journal-inline) {
+    margin-top: 16px;
+  }
+  .journal-scene .journal-pilo,
+  .journal-scene .journal-pilo:not(.cloudy) {
+    width: min(96%, 385px);
+    height: 174px;
+    left: 55%;
+    top: auto;
+    bottom: clamp(55px, 9vh, 115px);
+    transform: translateX(-50%);
+  }
+  .journal-scene .journal-pilo:not(.cloudy) {
+    height: 150px;
+  }
+  .journal-sky {
+    width: 170%;
+    max-width: none;
+    right: 0;
+    left: auto;
+  }
+  .journal-page .memo-entry {
+    padding: 12px;
+  }
+  .journal-page .review-grid .review {
+    padding: 16px;
+  }
+  .journal-period .segments button {
+    flex: 1;
+    padding-inline: 9px;
+  }
+  .journal-page .journal-period > .primary {
+    padding-inline: 10px;
+  }
+  .journal-ideas .popup {
+    max-height: min(40dvh, 210px);
+  }
+  .scene-goals .journal-ideas .popup {
+    right: 0;
+    left: auto;
+  }
+}
+@container (max-width: 360px) {
+  .journal-page .journal-period {
+    gap: 6px;
+  }
+  .journal-period .segments button {
+    min-width: 26px;
+    padding-inline: 5px;
+  }
+  .journal-page .journal-period .primary svg {
+    display: none;
+  }
+}

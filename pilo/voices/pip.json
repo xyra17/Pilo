@@ -1,0 +1,27 @@
+{
+  "generator": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "license": "Apache-2.0",
+  "description": "超现实卡通片里的小机器人。只有手指大的开心玩具，声音很细小，非常高而圆润，性别模糊。元音像小小的电子气泡，一颗一颗蹦出来。惊讶时会快速向上滑音，收尾像小鸟点头一样短促。好奇、淘气又有点害羞。动画对白，标准普通话，近讲清晰，只有说话声。",
+  "seed": 847,
+  "temperature": 0.78,
+  "top_p": 0.92,
+  "text": "咦？你回来啦！快看，我找到一个小秘密。要不要猜猜看？ Take a peek!",
+  "sha256": "65d1a275bc8d1eb64f6056f4612a3a727d91daf995b7daa1a590e6688b6ed14f",
+  "performances": {
+    "model": "model.json",
+    "seed": 75,
+    "temperature": 0.72,
+    "top_p": 0.9,
+    "alternate_seeds": {
+      "photo": 103,
+      "reply06": 12,
+      "ink": 12,
+      "sitting": 84,
+      "snow": 12
+    },
+    "character_profile": "pip",
+    "sample_rate": 24000,
+    "target_lufs_before_limiter": -17.8
+  }
+}

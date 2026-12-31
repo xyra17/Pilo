@@ -1,0 +1,11 @@
+{
+  "generator": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "license": "Apache-2.0",
+  "description": "给动画里的可爱云朵精灵配音。像男生又像女生的少年音，中高音，元气、俏皮、聪明，毛茸茸的小动物质感，声音圆润，带一点点沙沙的气声和真诚的笑意。像发现了一个小秘密，轻声跟熟悉的朋友打招呼，随后好奇地提一个问题。语调有可爱的起伏，音量适中，松弛自然，一点都不夸张，纯净近讲。",
+  "seed": 38,
+  "temperature": 0.72,
+  "top_p": 0.9,
+  "text": "嘿，你回来啦！我是 Pilo。今天，有没有什么好玩的事呀？ Tell me about it!",
+  "sha256": "a2d8fa1deb4d37cebe4e1e7bd175a2f2d7919e96eaed54b75089310136febf44"
+}

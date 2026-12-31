@@ -1,0 +1,722 @@
+/* The same sky and character as the wardrobe, with a small listening desk. */
+.voice-heading,
+.preview-controls,
+.timbres button,
+.voice-bars,
+.practice-label,
+.practice-line,
+.practice-type {
+  display: flex;
+  align-items: center;
+}
+.voice-heading,
+.practice-label,
+.practice-line {
+  justify-content: space-between;
+}
+.voice-heading > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.voice-heading > span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.voice-preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  min-height: 164px;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 45% 108%, var(--tint), transparent 74%),
+    linear-gradient(115deg, var(--voice-wash, var(--wash-bottom)), var(--wash-left));
+}
+.voice-preview[data-tone='mochi'] {
+  --voice-wash: color-mix(in srgb, #f1b687 30%, var(--wash-left));
+}
+.voice-preview[data-tone='pip'] {
+  --voice-wash: color-mix(in srgb, #78cbb9 29%, var(--wash-left));
+}
+.audition-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--highlight);
+  margin-bottom: 5px;
+}
+.audition-name span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.voice-cast .voice-groups {
+  margin: -7px 0 16px;
+  gap: 19px;
+}
+.voice-groups > span,
+.voice-groups .adopt-voice {
+  font-size: 12px;
+  margin-left: auto;
+  margin-bottom: 6px;
+}
+.voice-groups > span {
+  color: var(--muted);
+}
+.voice-groups .adopt-voice {
+  padding: 5px 11px;
+  min-height: 30px;
+  color: var(--highlight);
+  background: var(--soft);
+  border-radius: 10px;
+  gap: 4px;
+}
+.voice-groups .adopt-voice:hover {
+  background: var(--tint);
+}
+.voice-groups .adopt-voice svg {
+  width: 14px;
+  height: 14px;
+}
+.voice-preview::before,
+.voice-preview::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  left: -6%;
+  bottom: -47px;
+  border-radius: 100%;
+  width: 44%;
+  height: 74px;
+  background: var(--cloud);
+  opacity: 0.56;
+}
+.voice-preview::after {
+  left: 22%;
+  bottom: -59px;
+  opacity: 0.36;
+}
+.voice-preview .pilo-art {
+  width: 100%;
+  height: 150px;
+  overflow: visible;
+}
+.voice-preview .pilo-art img {
+  filter: drop-shadow(0 5px 9px #6865b012);
+}
+.voice-preview .pilo-art.cloudy img {
+  width: 115%;
+  height: auto;
+  max-width: none;
+}
+.voice-preview .pilo-art:not(.cloudy) img {
+  height: 88%;
+}
+.preview-copy {
+  position: relative;
+  padding: 18px 13px 18px 8px;
+}
+.preview-quote {
+  display: grid;
+  gap: 1px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.58;
+  text-wrap: balance;
+}
+.preview-quote span[lang='en'] {
+  font-family: Nunito, system-ui, sans-serif;
+  font-size: 19px;
+  letter-spacing: -0.3px;
+  font-weight: 800;
+}
+.preview-controls {
+  margin-top: 13px;
+  gap: 8px;
+}
+.preview-play {
+  min-height: 35px;
+  padding: 0 15px;
+  border-radius: 11px;
+  background: #7061d2;
+  color: white;
+  gap: 6px;
+  font-size: 13px;
+}
+.preview-play:hover {
+  background: #6254c7;
+}
+.preview-play svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.preview-play .spin {
+  fill: none;
+}
+.sample-select,
+.listen-language {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.sample-select select,
+.listen-language select {
+  background: transparent;
+  appearance: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 34px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 5px 24px 5px 9px;
+  width: auto;
+}
+.sample-select select:hover,
+.listen-language select:hover {
+  background: var(--subtle);
+}
+.sample-select svg,
+.listen-language svg {
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+  color: var(--muted);
+}
+.timbres {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: -4px;
+}
+.timbres[data-count='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.timbres[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+.bubble-register {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  gap: 10px;
+}
+.bubble-register > span {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bubble-register .segments {
+  min-width: 0;
+  width: min(70%, 264px);
+}
+.bubble-register .segments button {
+  padding: 5px 4px;
+  font-size: 13px;
+  min-height: 30px;
+}
+.timbres button {
+  border-radius: 15px;
+  padding: 13px 8px;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+  border: 1px solid var(--edge);
+  position: relative;
+  color: var(--ink);
+  background: var(--panel);
+}
+.timbres button:not(:disabled):hover {
+  background: var(--field);
+  border-color: var(--glint);
+}
+.timbres button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent) 77%, var(--panel));
+  background: var(--soft);
+  box-shadow: inset 0 0 0 0.5px var(--accent);
+}
+.timbres strong,
+.timbres small {
+  display: block;
+}
+.timbres strong {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.timbres small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.timbres .voice-check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 2px;
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+  color: var(--panel);
+  border-radius: 50%;
+  stroke-width: 3;
+}
+.voice-bars {
+  height: 30px;
+  gap: 1.7px;
+  color: var(--accent);
+}
+[data-tone='cloud'] .voice-bars {
+  color: #d78293;
+}
+[data-tone='bubble'] .voice-bars {
+  color: var(--highlight);
+}
+[data-tone='mochi'] .voice-bars {
+  color: #d47b45;
+}
+[data-tone='pip'] .voice-bars {
+  color: #409889;
+}
+[data-tone='star'] .voice-bars {
+  color: #cc8d38;
+}
+.practice-again {
+  margin-top: 12px;
+}
+.settings-pane .voice-note {
+  margin: -6px 0 0;
+  font-size: 12px;
+}
+[data-tone='pine'] .voice-bars {
+  color: #519b90;
+}
+.voice-bars i {
+  display: block;
+  width: 2px;
+  border-radius: 8px;
+  background: currentColor;
+}
+.voice-bars i:nth-child(3n) {
+  opacity: 0.76;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-bars.moving i {
+    animation: pilo-pulse 0.68s ease-in-out infinite alternate;
+  }
+  .voice-preview.is-speaking .pilo-art {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+@keyframes pilo-pulse {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1.16);
+  }
+}
+.settings-pane .speaking-style h3 {
+  margin-bottom: 9px;
+}
+.speaking-style .segments button {
+  font-size: 13px;
+  padding: 7px 9px;
+}
+.settings-pane .speaking-style p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.voice-rate {
+  gap: 14px;
+}
+.voice-rate strong {
+  flex-shrink: 0;
+}
+.voice-rate input[type='range'] {
+  cursor: pointer;
+  min-width: 0;
+  height: 26px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--accent);
+}
+.voice-rate button {
+  width: 56px;
+  border-radius: 9px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--field);
+  color: var(--highlight);
+  font-variant-numeric: tabular-nums;
+}
+.voice-rate input:focus-visible,
+.sample-select select:focus-visible,
+.listen-language select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.voice-advanced .field {
+  margin: 15px 0 10px;
+}
+.voice-advanced .select-wrap,
+.voice-advanced select {
+  width: 100%;
+}
+.voice-advanced .select-wrap select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+/* A call has its own space in the conversation. The latest reply stays above it. */
+.chat-dock > .voice-panel {
+  position: relative;
+  inset: auto;
+  max-height: min(540px, calc(100dvh - 145px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.chat-dock > .voice-panel.talking {
+  padding: 20px 22px 16px;
+}
+.chat-dock > .talking + .composer {
+  display: none;
+}
+.chat-dock > .dictating {
+  margin-bottom: 10px;
+}
+.is-empty:has(.talking) .hero-art {
+  margin-bottom: 0;
+}
+.is-empty:has(.talking) .hello h1,
+.is-empty:has(.talking) .hello p {
+  display: none;
+}
+.is-empty:has(.talking) .chat-dock {
+  margin-top: 18px;
+  max-width: 620px;
+}
+.is-empty:has(.talking) .hero-art .pilo-art {
+  height: clamp(126px, 21vh, 190px);
+}
+.voice-panel .practice-toggle {
+  color: var(--highlight);
+  border-radius: 10px;
+  font-size: 13px;
+  background: var(--soft);
+  padding: 8px 12px;
+  gap: 6px;
+}
+.practice-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.practice {
+  padding: 14px 17px 13px;
+  border-radius: 15px;
+  margin-top: 16px;
+  background: var(--soft);
+}
+.practice-label > span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--highlight);
+}
+.change-scene,
+.practice-hint {
+  font-size: 12px;
+  font-weight: 400;
+  gap: 5px;
+  color: var(--muted);
+  min-height: 27px;
+}
+.change-scene:hover,
+.practice-hint:hover,
+.slow-line:hover {
+  color: var(--highlight);
+}
+.change-scene svg,
+.practice-hint svg {
+  height: 14px;
+  width: 14px;
+}
+.practice-line {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 3px 0;
+}
+.practice-line strong {
+  font:
+    800 21px/1.35 Nunito,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.25px;
+}
+.practice-line .icon-btn {
+  background: var(--raised);
+  color: var(--highlight);
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+}
+.practice-line .icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+.practice-hint[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.practice-example p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 7px 0 3px;
+}
+.practice-example button {
+  font-size: 14px;
+  color: var(--highlight);
+  white-space: normal;
+  text-align: left;
+  min-height: 30px;
+}
+.practice-example svg {
+  height: 15px;
+  width: 15px;
+}
+.practice-type {
+  gap: 10px;
+  margin: 14px 0 0;
+  background: var(--field);
+  border-radius: 14px;
+  padding-right: 6px;
+}
+.practice-type input {
+  min-width: 0;
+  flex: 1;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 13px 15px;
+  font-size: 14px;
+}
+.practice-type input:focus {
+  box-shadow: none;
+  background: none;
+}
+.practice-type:focus-within {
+  box-shadow: inset 0 0 0 1px var(--glint);
+}
+.practice-type .icon-btn {
+  background: #7061d2;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+.voice-panel .actions {
+  flex-wrap: wrap;
+}
+.voice-panel .listen-language {
+  margin-right: auto;
+}
+.voice-panel .listen-language select {
+  padding-left: 5px;
+}
+.voice-panel .actions .ghost {
+  color: var(--muted);
+}
+.voice-panel .actions .ghost.accent {
+  color: var(--highlight);
+}
+.voice-unavailable {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 8px 4px 0;
+}
+.slow-line {
+  font-size: 12px;
+  color: var(--quiet);
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 8px;
+}
+.slow-line[aria-pressed='true'] {
+  color: var(--highlight);
+  background: var(--soft);
+}
+.slow-line svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 560px) {
+  .voice-cast .voice-groups {
+    gap: 13px;
+    margin: -3px 0 14px;
+  }
+  .voice-groups button:not(.adopt-voice) {
+    font-size: 13px;
+  }
+  .voice-groups .adopt-voice {
+    padding-inline: 9px;
+  }
+  .audition-name {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .voice-preview {
+    min-height: 143px;
+    grid-template-columns: 44% 56%;
+    border-radius: 17px;
+  }
+  .preview-quote {
+    font-size: 15px;
+  }
+  .preview-quote span[lang='en'] {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .preview-copy {
+    padding: 14px 7px 14px 1px;
+  }
+  .preview-play {
+    padding: 0 11px;
+    gap: 5px;
+  }
+  .preview-controls {
+    gap: 4px;
+    margin-top: 9px;
+  }
+  .voice-preview .pilo-art {
+    height: 118px;
+  }
+  .voice-preview .pilo-art.cloudy img {
+    width: 144%;
+  }
+  .timbres {
+    gap: 8px;
+  }
+  .timbres button {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+    padding: 8px 5px 11px;
+  }
+  .timbres strong {
+    font-size: 13px;
+    margin-bottom: 1px;
+  }
+  .timbres small {
+    font-size: 11px;
+  }
+  .timbres .voice-check {
+    top: 5px;
+    right: 5px;
+    width: 13px;
+    height: 13px;
+  }
+  .voice-bars {
+    transform: scale(0.88);
+  }
+  .chat-dock > .voice-panel.talking {
+    padding: 15px 13px 12px;
+  }
+  .voice-panel .actions {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .voice-panel .actions .stretch {
+    display: none;
+  }
+  .voice-panel .actions .listen-language {
+    margin-right: 0;
+  }
+  .listen-language select {
+    font-size: 12px;
+    padding-right: 18px;
+  }
+  .listen-language svg {
+    right: 1px;
+  }
+  .practice {
+    padding: 10px 13px 12px;
+    margin-top: 12px;
+  }
+  .practice-line strong {
+    font-size: 18px;
+  }
+  .voice-panel .practice-toggle {
+    font-size: 12px;
+    gap: 5px;
+    padding: 7px 9px;
+  }
+  .voice-panel .voice-state:has(.practice-toggle) .pilo-art {
+    display: none;
+  }
+  .voice-panel .actions .ghost {
+    font-size: 0;
+    gap: 0;
+    width: 32px;
+  }
+  .voice-panel .actions .ghost svg {
+    width: 17px;
+    height: 17px;
+  }
+  .chat-dock > .voice-panel {
+    max-height: calc(100dvh - 134px);
+  }
+}
+@media (max-width: 350px) {
+  .timbres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .voice-preview {
+    grid-template-columns: 39% 61%;
+  }
+  .preview-quote span[lang='en'] {
+    font-size: 15px;
+  }
+  .voice-preview .pilo-art.cloudy img {
+    width: 155%;
+  }
+  .voice-panel .practice-toggle svg {
+    display: none;
+  }
+  .voice-panel .actions button {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 640px) {
+  .is-empty:has(.talking) .hello {
+    display: none;
+  }
+  .is-empty:has(.talking) .chat-dock {
+    margin: 8px 0;
+  }
+  .chat-dock > .voice-panel {
+    max-height: calc(100dvh - 115px);
+  }
+}

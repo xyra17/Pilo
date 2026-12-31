@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+ <key>CFBundleIdentifier</key><string>local.pilo.calendar</string>
+ <key>CFBundleName</key><string>Pilo Calendar</string>
+ <key>CFBundleDisplayName</key><string>Pilo 日历</string>
+ <key>CFBundleVersion</key><string>2</string>
+ <key>NSCalendarsFullAccessUsageDescription</key><string>Pilo 需要读取你选择的日期，并在你确认后创建或调整个人日程。关闭连接后停止读取。</string>
+ <key>NSCalendarsUsageDescription</key><string>仅用于查看选定日期、经你确认后创建和调整日程。</string>
+</dict></plist>

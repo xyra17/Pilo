@@ -1,0 +1,49 @@
+{
+  "generator": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "license": "Apache-2.0",
+  "description": "幼儿动画片里一只小小的圆滚滚云朵精灵在对小伙伴说话。高音区，短小清脆的童声，听不出男女，像软弹的泡泡蹦起来。又惊喜又好奇，笑意藏在嘴里，突然压低声音，然后尾音一下子高高翘起来。奶萌机灵，丰富夸张的卡通语调。干净的普通话配音。",
+  "seed": 821,
+  "temperature": 0.78,
+  "top_p": 0.92,
+  "text": "咦？你回来啦！快看，我抓到一朵小小的云。嘿嘿，送给你！ Wanna see?",
+  "sha256": "d933984a7f707d5820906a6b9a6ed1a301b2e46a637c282b77cb4b44c8727da8",
+  "performances": {
+    "model": "model.json",
+    "seed": 75,
+    "temperature": 0.72,
+    "top_p": 0.9,
+    "alternate_seeds": {
+      "ask02": 84,
+      "firefly": 12,
+      "music": 84,
+      "sitting": 12,
+      "snow": 12,
+      "glasses": 84
+    },
+    "character_profile": "bubble",
+    "sample_rate": 24000,
+    "target_lufs_before_limiter": -17.8,
+    "default_tone": "中性",
+    "tones": {
+      "清亮": {
+        "pitch_ratio": 0.865,
+        "resonance_compensation": 1.17,
+        "low_mid_db": 0.55,
+        "high_mid_db": -1.5
+      },
+      "中性": {
+        "pitch_ratio": 0.8125,
+        "resonance_compensation": 1.21,
+        "low_mid_db": 0.8,
+        "high_mid_db": -2.0
+      },
+      "温润": {
+        "pitch_ratio": 0.748,
+        "resonance_compensation": 1.26,
+        "low_mid_db": 1.0,
+        "high_mid_db": -2.1
+      }
+    }
+  }
+}

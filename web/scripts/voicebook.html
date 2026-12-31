@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Pilo 的试音间</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          sans-serif;
+        color: #282643;
+        background: #f8f7fc;
+        --violet: #6654cb;
+        --muted: #747089;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background:
+          radial-gradient(ellipse at 18% 5%, #f1ecff 0, transparent 51%),
+          radial-gradient(ellipse at 100% 95%, #fff0e4 0, transparent 47%), #faf9fc;
+        display: grid;
+        place-items: center;
+        padding: 36px 6vw;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+        border: 0;
+        background: transparent;
+        touch-action: manipulation;
+      }
+      button:focus-visible {
+        outline: 3px solid #6646cb;
+        outline-offset: 4px;
+      }
+      svg {
+        display: block;
+        fill: currentColor;
+        width: 16px;
+        height: 16px;
+      }
+      main {
+        width: min(100%, 1000px);
+      }
+      header,
+      .brand,
+      footer,
+      .top,
+      .picks,
+      .take,
+      .play,
+      .word,
+      .playall,
+      .brand b {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .top {
+        justify-content: space-between;
+      }
+      header {
+        margin: 0 4px 22px;
+      }
+      .brand {
+        gap: 12px;
+      }
+      .brand b {
+        letter-spacing: -1.3px;
+        font:
+          800 26px/1 ui-rounded,
+          'Avenir Next',
+          sans-serif;
+      }
+      .brand i {
+        display: grid;
+        place-items: center;
+        width: 33px;
+        height: 33px;
+        background: #6e5dd9;
+        color: white;
+        border-radius: 12px;
+      }
+      .brand svg {
+        width: 23px;
+        height: 23px;
+      }
+      .brand span {
+        font-size: 14px;
+        font-weight: 550;
+        padding-left: 14px;
+        border-left: 1px solid #dad7e4;
+      }
+      .local {
+        color: var(--muted);
+        font-size: 12px;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .local::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: #3b9381;
+        border-radius: 100%;
+      }
+      .room {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        border-radius: 34px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow:
+          0 20px 70px #4030610f,
+          0 3px 10px #44336606;
+        border: 1px solid #fff;
+      }
+      .art {
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 24px 32px;
+        background:
+          radial-gradient(ellipse at 74% 19%, #fffbea 0, transparent 43%),
+          linear-gradient(155deg, #e3e1fc 7%, #efebff 60%, #ffebe0 105%);
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .art::before,
+      .art::after {
+        content: '';
+        position: absolute;
+        width: 71%;
+        aspect-ratio: 1;
+        top: 11%;
+        border: 1px solid #fff9;
+        border-radius: 50%;
+        z-index: -1;
+      }
+      .art::after {
+        width: 92%;
+        top: 3%;
+        opacity: 0.69;
+      }
+      .art img {
+        width: 161%;
+        height: auto;
+        max-height: 330px;
+        object-fit: contain;
+        flex: none;
+      }
+      figcaption {
+        font-size: 12px;
+        color: #716693;
+        letter-spacing: 0.09em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 16px 0 9px;
+        font-weight: 550;
+      }
+      figcaption::before,
+      figcaption::after {
+        content: '';
+        height: 1px;
+        width: 20px;
+        background: #c4b8e0;
+      }
+      figure {
+        margin: 0;
+      }
+      blockquote {
+        font:
+          650 22px/1.6 ui-rounded,
+          'Avenir Next',
+          'PingFang SC',
+          sans-serif;
+        letter-spacing: -0.25px;
+        min-height: 3.2em;
+        max-width: 14em;
+        text-align: center;
+        margin: 0;
+        text-wrap: balance;
+      }
+      blockquote span {
+        display: block;
+      }
+      .control {
+        padding: 40px 40px 30px;
+        min-width: 0;
+      }
+      h1 {
+        font-size: 25px;
+        letter-spacing: -0.6px;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .playall {
+        gap: 6px;
+        background: #6956cc;
+        color: white;
+        border-radius: 100px;
+        padding: 10px 15px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+        box-shadow: 0 3px 9px #6753cb20;
+      }
+      .playall:hover {
+        background: #5443b0;
+      }
+      .picks {
+        flex-wrap: wrap;
+        gap: 6px 5px;
+        margin: 19px 0 20px;
+      }
+      .picks button {
+        padding: 6px 10px;
+        border-radius: 11px;
+        font-weight: 500;
+        font-size: 13px;
+        color: #726d87;
+      }
+      .picks button[aria-pressed='true'] {
+        background: #efecff;
+        color: #5946bb;
+        font-weight: 650;
+      }
+      .picks button:not([aria-pressed='true']):hover {
+        background: #f8f7fb;
+      }
+      .take {
+        width: 100%;
+        text-align: left;
+        padding: 17px 8px;
+        position: relative;
+        gap: 14px;
+        border-top: 1px solid #efedf4;
+        transition: background 0.15s;
+      }
+      .take[aria-pressed='true'],
+      .take:hover {
+        background: linear-gradient(90deg, transparent, var(--fog) 25%, var(--fog) 70%, transparent);
+      }
+      .take[aria-pressed='true'] .play {
+        background: var(--ink);
+        color: white;
+      }
+      .play {
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        color: var(--ink);
+        background: var(--fog);
+      }
+      .play svg {
+        width: 18px;
+        height: 18px;
+      }
+      .word {
+        font-size: 17px;
+        font-weight: 660;
+        gap: 9px;
+        line-height: 1.45;
+      }
+      .word small {
+        color: var(--ink);
+        font:
+          600 12px ui-rounded,
+          'Avenir Next',
+          sans-serif;
+        letter-spacing: 0.02em;
+      }
+      .desc {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        display: block;
+        margin-top: 2px;
+      }
+      .name {
+        width: 105px;
+        flex-shrink: 0;
+      }
+      .wave {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+        gap: 1px;
+        overflow: hidden;
+      }
+      .wave i {
+        flex: 1 1 2px;
+        max-width: 2.7px;
+        border-radius: 2px;
+        background: var(--ink);
+        opacity: 0.37;
+      }
+      .wave i.heard {
+        opacity: 1;
+      }
+      time {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+        color: #747088;
+        width: 36px;
+        text-align: right;
+      }
+      .take:last-child {
+        border-top-style: dashed;
+        margin-top: 7px;
+        padding-bottom: 11px;
+      }
+      .take:last-child .word {
+        font-size: 15px;
+      }
+      footer {
+        margin: 19px 5px 0;
+        font-size: 12px;
+        line-height: 1.8;
+        color: var(--muted);
+        gap: 12px;
+      }
+      footer span:last-child {
+        text-align: right;
+      }
+      .status {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      @media (max-width: 1080px) {
+        .control {
+          padding: 32px 25px 26px;
+        }
+        .picks {
+          gap: 3px;
+        }
+        .picks button {
+          padding: 6px 8px;
+        }
+        .take {
+          gap: 10px;
+        }
+        .name {
+          width: 85px;
+        }
+        .art {
+          padding-inline: 16px;
+        }
+      }
+      @media (max-width: 920px) {
+        body {
+          padding: 27px 3vw;
+        }
+        .room {
+          grid-template-columns: 38% 1fr;
+        }
+        .art img {
+          width: 186%;
+        }
+        .art::before,
+        .art::after {
+          top: 18%;
+        }
+        .art::after {
+          top: 12%;
+        }
+        blockquote {
+          font-size: 19px;
+        }
+        .control {
+          padding: 28px 24px;
+        }
+        .picks {
+          gap: 3px;
+          justify-content: flex-start;
+        }
+        .picks button {
+          padding: 6px 7px;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 735px) {
+        body {
+          display: block;
+          padding: 18px 4vw 24px;
+        }
+        main {
+          max-width: 530px;
+          margin: auto;
+        }
+        .room {
+          display: block;
+          border-radius: 25px;
+        }
+        header {
+          margin: 0 2px 15px;
+        }
+        .brand {
+          gap: 8px;
+        }
+        .brand i {
+          width: 29px;
+          height: 29px;
+          border-radius: 10px;
+        }
+        .brand b {
+          font-size: 23px;
+        }
+        .brand span {
+          padding-left: 10px;
+          font-size: 13px;
+        }
+        .local {
+          font-size: 11px;
+        }
+        .art {
+          padding: 12px 15px 15px;
+        }
+        .art::before {
+          width: 42%;
+          top: 1%;
+        }
+        .art::after {
+          width: 55%;
+          top: -10%;
+        }
+        .art img {
+          width: 119%;
+          height: 170px;
+        }
+        figcaption {
+          font-size: 11px;
+          margin: 8px 0 5px;
+        }
+        blockquote {
+          font-size: 17px;
+          line-height: 1.4;
+          min-height: 2.8em;
+          display: grid;
+          place-items: center;
+        }
+        .control {
+          padding: 20px 18px 16px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .playall {
+          font-size: 12px;
+          padding: 8px 12px;
+        }
+        .picks {
+          margin: 11px 0 12px;
+          gap: 2px;
+          justify-content: flex-start;
+        }
+        .picks button {
+          font-size: 12px;
+          padding: 6px;
+        }
+        .take {
+          padding: 12px 0;
+          gap: 10px;
+        }
+        .play {
+          width: 38px;
+          height: 38px;
+        }
+        .name {
+          width: 77px;
+        }
+        .word {
+          font-size: 16px;
+          gap: 6px;
+        }
+        .desc {
+          font-size: 11px;
+        }
+        .wave i:nth-child(even) {
+          display: none;
+        }
+        .take:last-child {
+          margin-top: 2px;
+          padding-bottom: 4px;
+        }
+        time {
+          font-size: 11px;
+          width: 30px;
+        }
+        footer {
+          display: block;
+          text-align: center;
+          font-size: 11px;
+          margin: 14px 1px 0;
+        }
+        footer span {
+          display: block;
+        }
+        footer span:last-child {
+          text-align: center;
+        }
+      }
+      @media (max-width: 375px) {
+        .art img {
+          height: 134px;
+        }
+        .control {
+          padding: 15px 13px;
+        }
+        .picks {
+          gap: 1px;
+        }
+        .picks button {
+          padding: 5px 4px;
+        }
+        .take {
+          gap: 8px;
+        }
+        .brand span {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 11v2m4.5-6v10M12 4v16m4.5-12v8m4.5-6v4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.3"
+                stroke-linecap="round"
+              /></svg></i
+          ><b>Pilo</b><span>试音间</span>
+        </div>
+        <span class="local">离线试听</span>
+      </header>
+      <div class="room">
+        <figure class="art">
+          <img src="PILO_IMAGE" alt="戴着黑框眼镜和薄荷色耳机的 Pilo，坐在云上听声音" />
+          <figcaption></figcaption>
+          <blockquote></blockquote>
+        </figure>
+        <section class="control" aria-label="配音对比">
+          <div class="top">
+            <h1>听听 Pilo 的声音</h1>
+            <button class="playall" id="sequence"></button>
+          </div>
+          <div class="picks" role="group" aria-label="选择台词"></div>
+          <div id="voices"></div>
+          <p aria-live="polite" class="status"></p>
+          <audio preload="none"></audio>
+        </section>
+      </div>
+      <footer>
+        <span>点任意一行试听，再点一次停止。</span><span>在 Pilo 的「设置 → 声音」里可以换声线。</span>
+      </footer>
+    </main>
+    <script type="application/json" id="clips">
+      "PILO_TRACKS"
+    </script>
+    <script>
+      const scenes = JSON.parse(document.querySelector('#clips').textContent)
+      const people = [
+        ['A', '泡泡', '云朵精灵', '#6b56cd', '#eeeaff'],
+        ['B', '糯米', '毛绒小兽', '#c9652d', '#fff0e4'],
+        ['C', '叮咚', '发条玩具', '#218775', '#def5ee'],
+        ['原声', '初声', '上一版泡泡', '#797287', '#f2eff5'],
+      ]
+      const $ = (s) => document.querySelector(s)
+      const sound = $('audio'),
+        sequence = $('#sequence'),
+        statusText = $('.status')
+      const icon = (playing) =>
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+        (playing
+          ? 'M7 5h10q2 0 2 2v10q0 2-2 2H7q-2 0-2-2V7q0-2 2-2'
+          : 'M7 4.8a1.7 1.7 0 0 1 2.6-1.4l11 7.2a1.7 1.7 0 0 1 0 2.8l-11 7.2A1.7 1.7 0 0 1 7 19.2Z') +
+        '"/></svg>'
+      let scene = 0,
+        active = -1,
+        loop = false,
+        timer,
+        frame,
+        revision = 0
+      function refresh() {
+        sequence.innerHTML = icon(loop) + (loop ? '停止连播' : '连播 A B C')
+        sequence.setAttribute('aria-pressed', String(loop))
+        document.querySelectorAll('.take').forEach((row, i) => {
+          const on = i === active
+          row.setAttribute('aria-pressed', String(on))
+          row.setAttribute('aria-label', (on ? '停止' : '试听') + people[i][1] + '，' + people[i][2])
+          row.querySelector('.play').innerHTML = icon(on)
+          row.querySelectorAll('i').forEach((el) => el.classList.remove('heard'))
+        })
+      }
+      function stop() {
+        revision++
+        clearTimeout(timer)
+        cancelAnimationFrame(frame)
+        sound.pause()
+        sound.onended = null
+        active = -1
+        loop = false
+        refresh()
+        statusText.textContent = ''
+      }
+      function progress() {
+        if (active < 0) return
+        const bars = document.querySelectorAll('.take[aria-pressed="true"] i')
+        const pct = sound.currentTime / sound.duration || 0
+        bars.forEach((el, i) => el.classList.toggle('heard', i < bars.length * pct))
+        frame = requestAnimationFrame(progress)
+      }
+      function play(i, all = false) {
+        stop()
+        statusText.classList.add('status')
+        const token = revision
+        active = i
+        loop = all
+        refresh()
+        sound.src = scenes[scene].clips[i].url
+        statusText.textContent = '正在播放' + people[i][1]
+        sound.onended = () => {
+          if (token !== revision) return
+          if (!all || i === 2) {
+            stop()
+            return
+          }
+          cancelAnimationFrame(frame)
+          timer = setTimeout(() => play(i + 1, true), 420)
+        }
+        sound
+          .play()
+          .then(() => {
+            if (token === revision) progress()
+          })
+          .catch(() => {
+            if (token === revision) {
+              stop()
+              statusText.classList.remove('status')
+              statusText.textContent = '播放没有开始，点一下声线重试。'
+            }
+          })
+      }
+      function pick(i) {
+        stop()
+        scene = i
+        const item = scenes[i]
+        const cut = {
+          tap: '嘿嘿',
+          rest: '咱们',
+          hello: 'How was',
+          english: 'How was',
+          library: '图书馆',
+          ready: 'Ready?',
+          tea: 'a cup',
+        }[item.key]
+        const at = item.text.indexOf(cut)
+        const quote = $('blockquote')
+        quote.replaceChildren()
+        for (const phrase of at < 1 ? [item.text] : [item.text.slice(0, at), item.text.slice(at)]) {
+          const part = document.createElement('span')
+          part.lang = /^[a-z]/i.test(phrase) ? 'en' : 'zh-CN'
+          part.textContent = phrase
+          quote.append(part)
+        }
+        $('figcaption').textContent = (item.live ? '即时对话录音' : '角色台词') + ' · ' + item.name
+        document
+          .querySelectorAll('.picks button')
+          .forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)))
+        $('#voices').replaceChildren()
+        people.forEach(([letter, name, note, ink, fog], j) => {
+          const row = document.createElement('button'),
+            clip = item.clips[j]
+          row.className = 'take'
+          row.style.setProperty('--ink', ink)
+          row.style.setProperty('--fog', fog)
+          row.innerHTML =
+            '<span class="play"></span><span class="name"><span class="word"><small>' +
+            letter +
+            '</small>' +
+            name +
+            '</span><span class="desc">' +
+            note +
+            '</span></span><span class="wave" aria-hidden="true">' +
+            clip.levels.map((n) => '<i style="height:' + n + 'px"></i>').join('') +
+            '</span><time>' +
+            clip.seconds.toFixed(1) +
+            's</time>'
+          row.onclick = () => (active === j ? stop() : play(j))
+          $('#voices').append(row)
+        })
+        refresh()
+      }
+      scenes.forEach(({ name }, i) => {
+        const b = document.createElement('button')
+        b.textContent = name
+        b.onclick = () => pick(i)
+        $('.picks').append(b)
+      })
+      sequence.onclick = () => (loop ? stop() : play(0, true))
+      window.addEventListener('pagehide', stop)
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop()
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') stop()
+      })
+      pick(0)
+    </script>
+  </body>
+</html>

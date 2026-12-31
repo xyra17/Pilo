@@ -1,0 +1,900 @@
+/* A single sheet of correspondence. The stamp reflects the user's wardrobe. */
+.journal-scroll:has(.layout-letter) {
+  --stationery: #fffef9;
+  --letter-hand: 'Kaiti SC', 'STKaiti', 'Songti SC', serif;
+  --underleaf: #eee5f6;
+  --line: #a38a8b42;
+  --pen: #745e62;
+  --stamp-light: #fff1dd;
+  --stamp-dark: #f1dce9;
+  background:
+    radial-gradient(ellipse at 87% 96%, var(--tint), transparent 60%),
+    linear-gradient(155deg, var(--panel), var(--wash-left));
+}
+[data-theme='dusk'] .journal-scroll:has(.layout-letter) {
+  --underleaf: #f9e8e4;
+  --pen: #81675d;
+  background:
+    radial-gradient(ellipse at 86% 95%, #fae8ef, transparent 60%), linear-gradient(160deg, #fffefd, #fff5ec);
+}
+[data-theme='night'] .journal-scroll:has(.layout-letter) {
+  --stationery: #2e304c;
+  --underleaf: #3f3b5d;
+  --line: #adabd547;
+  --pen: #cbc7e1;
+  --stamp-light: #4b506d;
+  --stamp-dark: #756483;
+}
+.journal-scroll .memory-page:has(.memory-writing) {
+  padding-bottom: 0;
+}
+.memory-page .journal-bar:has(+ .memory-writing) {
+  margin-bottom: 0;
+}
+.layout-letter .memo-list {
+  background: var(--stationery);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 5px 2px -1px var(--underleaf),
+    0 9px 20px #6139410e;
+  border-radius: 10px;
+  padding-inline: clamp(14px, 3.5cqw, 32px);
+}
+.layout-letter .memo-list .memo-entry {
+  padding: 14px 0;
+  border-bottom-color: var(--line);
+  border-bottom-style: dashed;
+}
+.layout-letter .memo-list .memo-entry:last-child {
+  border-bottom: 0;
+}
+.layout-letter .memo-list .memo-core > p {
+  font-family: var(--letter-hand);
+  font-size: 18px;
+  line-height: 32px;
+  background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+}
+.layout-letter .memo-list .memo-meta {
+  color: var(--pen);
+}
+.layout-letter .memo-list .category {
+  background: var(--underleaf);
+}
+
+.writing-letter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 420px;
+  padding-bottom: 6vh;
+}
+.memory-letter {
+  --rule: 44px;
+  position: relative;
+  isolation: isolate;
+  width: min(682px, 95%);
+  padding: 48px 45px 28px;
+  background: var(--stationery);
+  border-radius: 10px;
+  box-shadow:
+    0 8px 24px #61394112,
+    0 28px 55px #71484008;
+}
+.memory-letter::before,
+.memory-letter::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--line);
+}
+.memory-letter::before {
+  z-index: -2;
+  transform: rotate(-2.3deg) translateY(6px);
+  box-shadow: 0 2px 5px #68423d0e;
+  background: var(--underleaf);
+}
+.memory-letter::after {
+  z-index: -1;
+  background: var(--stationery);
+  box-shadow: 0 1px 4px #5436340d;
+}
+.memory-letter h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--letter-hand);
+  font-weight: 600;
+  font-size: 29px;
+  letter-spacing: 1px;
+  line-height: 1.32;
+}
+.memory-letter h2 svg {
+  width: 21px;
+  height: 21px;
+  transform: rotate(12deg);
+  color: #c86a68;
+}
+.letter-stamp {
+  position: absolute;
+  top: 24px;
+  right: 38px;
+  padding: 6px;
+  transform: rotate(9deg);
+  background: var(--stationery);
+  border: 2px dotted color-mix(in srgb, var(--pen) 34%, var(--stationery));
+  box-shadow: 0 2px 5px #56382910;
+}
+.letter-stamp .pilo-art {
+  width: 80px;
+  height: 91px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, var(--stamp-light), var(--stamp-dark));
+  border: 2px solid var(--stationery);
+  outline: 1px solid var(--line);
+}
+.letter-stamp .pilo-art.cloudy img {
+  flex: none;
+  width: 137px;
+  height: 74px;
+  transform: translateY(4px);
+}
+.letter-stamp .pilo-art:not(.cloudy) img {
+  height: 82%;
+}
+.postmark {
+  pointer-events: none;
+  position: absolute;
+  top: 64px;
+  right: 110px;
+  width: 77px;
+  height: 34px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--pen) 62%, #eba88a);
+  stroke-width: 1.5;
+  opacity: 0.65;
+  transform: rotate(-12deg);
+}
+.memory-letter textarea:not(#composer) {
+  display: block;
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--rule) - 1px),
+      var(--line) calc(var(--rule) - 1px) var(--rule)
+    )
+    local;
+  margin-top: 41px;
+  width: 100%;
+  min-height: 0;
+  height: calc(var(--rule) * 3);
+  line-height: var(--rule);
+  padding: 0;
+  color: var(--ink);
+  font-size: 17px;
+  resize: none;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.memory-letter textarea::placeholder {
+  color: var(--pen);
+  opacity: 1;
+}
+.memory-letter:has(textarea:focus-visible)::after {
+  border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
+}
+.letter-tools,
+.letter-choice {
+  display: flex;
+  align-items: center;
+}
+.letter-tools {
+  margin: 24px 0 0 -7px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.letter-choice {
+  position: relative;
+}
+.letter-choice > svg {
+  position: absolute;
+  left: 7px;
+  width: 16px;
+  height: 16px;
+  color: var(--pen);
+  pointer-events: none;
+}
+.letter-choice .select-wrap select {
+  border-radius: 10px;
+  color: var(--pen);
+  border: 0;
+  background: transparent;
+  padding: 0 27px 0 30px;
+  min-height: 36px;
+  height: 36px;
+  font-size: 13px;
+  field-sizing: content;
+}
+.letter-choice .select-wrap svg {
+  right: 7px;
+  color: var(--pen);
+  width: 14px;
+}
+.letter-choice:hover,
+.letter-tools .journal-ideas .trigger:hover {
+  border-radius: 10px;
+  background: var(--subtle);
+}
+.letter-tools .journal-ideas {
+  margin-right: auto;
+}
+.letter-tools .journal-ideas .trigger {
+  color: var(--pen);
+}
+.letter-tools .journal-ideas .trigger svg:last-child {
+  display: none;
+}
+.letter-tools .primary {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 11px;
+  gap: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter-stamp {
+    transition: transform 0.24s var(--ease);
+  }
+  .letter-stamp:is(:hover, :focus-visible) {
+    transform: rotate(4deg) translateY(-2px);
+  }
+}
+@container (max-width: 680px) {
+  .memory-letter {
+    width: 96%;
+    padding: 36px 26px 22px;
+  }
+  .letter-tools .journal-ideas .trigger {
+    font-size: 0;
+    gap: 0;
+  }
+  .letter-tools .journal-ideas .popup {
+    left: 50%;
+    transform: translateX(-60%);
+  }
+  .letter-choice .select-wrap select {
+    padding-left: 9px;
+  }
+  .letter-choice > svg {
+    display: none;
+  }
+  .postmark {
+    right: 86px;
+    top: 56px;
+    width: 61px;
+  }
+  .letter-stamp {
+    top: 16px;
+    right: 22px;
+    transform: scale(0.8) rotate(8deg);
+    transform-origin: top right;
+  }
+  .letter-stamp:is(:hover, :focus-visible) {
+    transform: scale(0.8) rotate(5deg);
+  }
+  .memory-letter h2 {
+    font-size: 25px;
+  }
+  .memory-letter h2 svg {
+    width: 17px;
+  }
+}
+@container (max-width: 475px) {
+  .memory-letter {
+    --rule: 38px;
+    padding: 31px 16px 18px;
+    width: 98%;
+  }
+  .memory-letter h2 {
+    font-size: 22px;
+    gap: 5px;
+  }
+  .memory-letter textarea:not(#composer) {
+    margin-top: 38px;
+    font-size: 16px;
+    height: calc(5 * var(--rule));
+  }
+  .writing-letter {
+    padding-bottom: 4vh;
+  }
+  .letter-tools {
+    gap: 2px;
+    margin-top: 17px;
+  }
+  .letter-tools .primary {
+    padding: 0 11px;
+    margin-left: auto;
+  }
+  .letter-tools .primary svg {
+    display: none;
+  }
+  .letter-tools .journal-ideas .popup {
+    left: auto;
+    right: -55px;
+    transform: none;
+  }
+  .postmark {
+    right: 70px;
+    top: 47px;
+    width: 45px;
+  }
+  .letter-stamp {
+    top: 14px;
+    right: 18px;
+  }
+  .letter-stamp,
+  .letter-stamp:is(:hover, :focus-visible) {
+    transform: scale(0.65) rotate(8deg);
+  }
+}
+
+/* Keep switching available without leaving the current view or editor. */
+.memory-page .journal-bar {
+  min-height: 65px;
+}
+.memory-page .journal-bar > .actions {
+  flex-wrap: nowrap;
+}
+.memory-layout-menu > .trigger,
+.memory-view-picker > .trigger {
+  gap: 6px;
+  font-size: 13px;
+  color: var(--journal-muted);
+  font-weight: 500;
+  padding: 0 8px;
+}
+.memory-layout-menu > .trigger svg,
+.memory-view-picker > .trigger svg {
+  width: 16px;
+  height: 16px;
+}
+.memory-view-picker > .trigger {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+.memory-layout-menu .popup {
+  width: 224px;
+  padding: 6px;
+}
+.memory-layout-menu .popup > button {
+  padding: 9px 10px;
+  gap: 14px;
+}
+.memory-layout-menu .popup > button:focus-visible,
+.memory-view-picker .popup > button:focus-visible {
+  outline-offset: -2px;
+}
+.layout-sample {
+  width: 65px;
+  height: 41px;
+  border: 1px solid #59314312;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #fff7e9, #ffe4df 48%, #ead6f1);
+  position: relative;
+  overflow: hidden;
+  flex: none;
+}
+.layout-sample .pilo-art {
+  position: absolute;
+  height: 23px;
+  width: 46px;
+  top: 2px;
+  left: 9px;
+}
+.layout-sample::after,
+.sample-letter::before {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 2px;
+}
+.sample-companion::after {
+  inset: 27px 10px 4px;
+}
+.sample-album {
+  background: linear-gradient(160deg, #ffe8cd, #f8d3d0 45%, #dabee0);
+}
+.sample-album .pilo-art {
+  top: 0;
+  left: 24px;
+  height: 22px;
+  width: 44px;
+}
+.sample-album::after {
+  inset: 22px 0 0;
+  background: repeating-linear-gradient(white 0 5px, #eee2ec 5px 6px);
+}
+.sample-letter {
+  background: #f5e9e5;
+}
+.sample-letter::before {
+  inset: 6px 9px;
+  box-shadow: 1px 2px 3px #9a73772b;
+  transform: rotate(-4deg);
+}
+.sample-letter::after {
+  inset: 11px 30px auto 15px;
+  height: 2px;
+  background: #d2b4b7;
+  box-shadow:
+    0 6px #edd9d4,
+    0 12px #edd9d4;
+}
+.sample-letter .pilo-art {
+  left: 30px;
+  top: 8px;
+  width: 26px;
+  height: 13px;
+  transform: rotate(7deg);
+}
+.memory-view-picker {
+  display: none;
+}
+.memory-page:has(.writing-companion) .memory-view-picker {
+  display: block;
+}
+.memory-page:has(.writing-companion) .tab-row {
+  display: none;
+}
+.memory-page:has(.writing-companion) .journal-bar {
+  border-color: transparent;
+}
+
+/* Companion mode puts a single editable prompt at the centre of the window. */
+.journal-scroll:has(.writing-companion) {
+  background:
+    radial-gradient(ellipse at 52% 40%, var(--panel), transparent 55%),
+    linear-gradient(140deg, var(--wash-top), var(--wash-left) 50%, var(--wash-bottom));
+}
+[data-theme='dusk'] .journal-scroll:has(.writing-companion) {
+  background:
+    radial-gradient(ellipse at 52% 39%, #fffaf8 8%, transparent 55%),
+    linear-gradient(140deg, #fffdfb 0%, #fff4ec 49%, #f8e7f2 86%);
+}
+.writing-companion,
+.writing-album {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: min(10.5vh, 88px);
+  min-height: 420px;
+  isolation: isolate;
+}
+.companion-sky,
+.memory-cover {
+  position: relative;
+  left: 50%;
+  width: 100cqw;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+.companion-sky {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  height: 100%;
+  mask-image: linear-gradient(transparent 5%, black 76%);
+  pointer-events: none;
+}
+.companion-sky img {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  mask-image: linear-gradient(transparent, black 60%);
+}
+.writing-companion > .pilo-art,
+.memory-cover > .pilo-art {
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 13px #63425717);
+}
+.writing-companion > .pilo-art {
+  width: min(314px, 100%);
+  height: clamp(125px, 23.3vh, 193px);
+  margin-bottom: 18px;
+}
+.writing-companion > .pilo-art:not(.cloudy) {
+  height: clamp(112px, 21vh, 175px);
+}
+.writing-companion h2 {
+  font-size: clamp(22px, 3cqw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 24px;
+  line-height: 1.32;
+}
+.memory-pad {
+  width: min(536px, 100%);
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--edge));
+  border-radius: 20px;
+  padding: 19px 15px 14px 18px;
+  box-shadow:
+    0 8px 28px #7f3f640b,
+    0 2px 3px #46203503;
+}
+.memory-pad:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--edge));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.memory-pad textarea:not(#composer) {
+  width: 100%;
+  height: 60px;
+  min-height: 0;
+  resize: none;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: 15px;
+  display: block;
+  padding: 0 3px;
+  line-height: 1.7;
+  scrollbar-width: thin;
+}
+.memory-pad textarea::placeholder {
+  color: var(--journal-muted);
+  opacity: 1;
+}
+.pad-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: -6px;
+}
+.memory-page :is(.memory-pad, .album-intro) :is(.primary, .secondary) {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 11px;
+  gap: 6px;
+  font-weight: 550;
+}
+
+/* Album mode starts with a full-width illustration. On a populated page it folds
+   down to keep the current list and filters in view. */
+.memory-cover {
+  flex: none;
+  height: clamp(214px, 38vh, 295px);
+  isolation: isolate;
+  background: var(--wash-left);
+}
+.memory-cover .cover-sky,
+.memory-cover::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.memory-cover .cover-sky {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 69%;
+}
+.memory-cover::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--wash-left) 82%, transparent), transparent 64%),
+    linear-gradient(0deg, var(--wash-top), transparent 14%);
+}
+.memory-cover > .pilo-art {
+  position: absolute;
+  width: 43%;
+  height: 74%;
+  top: 11%;
+  left: 50%;
+}
+.memory-cover > .pilo-art:not(.cloudy) {
+  height: 65%;
+  top: 15%;
+}
+.album-intro {
+  width: min(960px, 100% - 2 * var(--page-gutter) - 18px);
+  margin-inline: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.album-intro h2 {
+  font-size: 30px;
+  letter-spacing: 1.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.album-intro p {
+  font-size: 14px;
+  margin: 10px 0 23px;
+  color: color-mix(in srgb, var(--ink) 58%, var(--muted));
+  line-height: 1.55;
+}
+.album-intro > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.album-intro .secondary {
+  background: color-mix(in srgb, var(--panel) 83%, transparent);
+}
+.memory-cover.compact {
+  height: clamp(134px, 22vh, 174px);
+}
+.memory-cover.compact .album-intro p {
+  display: none;
+}
+.memory-cover.compact .album-intro h2 {
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+.memory-cover.compact > .pilo-art {
+  width: 36%;
+  height: 86%;
+  top: 5%;
+  left: 55%;
+}
+.memory-page .journal-bar:has(+ .album-topics) {
+  margin-bottom: 9px;
+}
+.album-topics button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 41px 93px minmax(0, 1fr) 20px;
+  justify-content: start;
+  gap: 18px;
+  min-height: clamp(69px, 12.45vh, 92px);
+  border-bottom: 1px solid var(--edge-light);
+  text-align: left;
+  padding-right: 4px;
+  white-space: normal;
+}
+.album-topics button:last-child {
+  border-bottom: 0;
+}
+.album-topics button:hover {
+  background: var(--subtle);
+  border-radius: 12px;
+}
+.album-topics button:hover > svg {
+  color: var(--highlight);
+}
+.album-topic-icon {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 14px;
+  color: #a44f60;
+  background: #fae9eb;
+}
+.album-topic-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.album-topics button:nth-child(2) .album-topic-icon {
+  color: #725cba;
+  background: #f0edff;
+}
+.album-topics button:nth-child(3) .album-topic-icon {
+  color: #377d6a;
+  background: #e8f5ef;
+}
+.album-topics strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.album-topics button > span:nth-child(3) {
+  color: var(--journal-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.album-topics button > svg {
+  color: var(--muted);
+  width: 17px;
+}
+.writing-album {
+  min-height: 198px;
+  padding-block: 24px;
+}
+.writing-album .memory-pad {
+  width: min(640px, 100%);
+}
+.writing-album .memory-pad textarea:not(#composer) {
+  height: 80px;
+}
+[data-theme='night'] :is(.companion-sky img, .memory-cover .cover-sky) {
+  opacity: 0.38;
+  mix-blend-mode: luminosity;
+}
+[data-theme='night'] .album-topic-icon {
+  filter: brightness(0.86);
+}
+[data-theme='night'] .layout-sample {
+  filter: brightness(0.8);
+}
+
+/* The cover already carries the current character. Keep secondary views quiet. */
+.layout-album :is(.journal-pilo, .journal-landscape, .about-intro > .pilo-art) {
+  display: none;
+}
+.layout-album .journal-scene {
+  min-height: 190px;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+  text-align: center;
+}
+.layout-album .journal-copy {
+  width: min(420px, 100%);
+}
+.layout-album .journal-copy > p {
+  margin-inline: auto;
+}
+.layout-album .journal-copy h2 {
+  font-size: 20px;
+}
+
+/* A compact drawer replaces the tab row before category badges could truncate. */
+@container (max-width:960px) {
+  .memory-page:not(:has(.writing-companion)) .journal-tool span {
+    display: none;
+  }
+  .memory-page:not(:has(.writing-companion)) .journal-tool {
+    width: 30px;
+    padding: 0;
+  }
+  .memory-page .journal-bar .tab-row {
+    gap: clamp(12px, 2.2cqw, 22px);
+  }
+}
+@container (max-width:835px) {
+  .memory-page .tab-row button small {
+    display: none;
+  }
+  .memory-page:not(:has(.writing-companion)) .memory-layout-menu .trigger :is(span, svg:last-child) {
+    display: none;
+  }
+  .memory-page .journal-bar > .actions {
+    gap: 4px;
+  }
+  .memory-page .journal-bar {
+    gap: 8px;
+  }
+}
+@container (max-width:710px) {
+  .memory-view-picker {
+    display: block;
+  }
+  .memory-page .tab-row {
+    display: none;
+  }
+  .memory-page .journal-bar {
+    min-height: 56px;
+  }
+  .album-intro p {
+    max-width: 50%;
+    font-size: 13px;
+  }
+  .writing-companion {
+    min-height: 360px;
+  }
+}
+@container (max-width:600px) {
+  .memory-layout-menu .trigger :is(span, svg:last-child) {
+    display: none;
+  }
+  .memory-cover {
+    height: 228px;
+  }
+  .memory-cover > .pilo-art {
+    width: 59%;
+    left: 42%;
+    height: 65%;
+    top: 9%;
+  }
+  .memory-cover.compact > .pilo-art {
+    width: 51%;
+    left: 50%;
+  }
+  .album-intro {
+    width: calc(100% - 2 * var(--page-gutter));
+  }
+  .album-intro p {
+    width: 49%;
+    margin-block: 6px 20px;
+  }
+  .album-intro h2 {
+    font-size: 25px;
+  }
+  .album-topics button {
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 40px minmax(0, 1fr) 18px;
+    gap: 3px 13px;
+    min-height: 82px;
+  }
+  .album-topics button > :is(.album-topic-icon, svg) {
+    grid-row: span 2;
+  }
+  .album-topics button > svg {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .album-topics button > span:nth-child(3) {
+    grid-column: 2;
+    font-size: 13px;
+    align-self: start;
+  }
+  .album-topics strong {
+    align-self: end;
+    font-size: 14px;
+  }
+
+  .memory-page .journal-bar .actions .secondary {
+    font-size: 0;
+    gap: 0;
+    width: 32px;
+    padding: 0;
+    min-height: 32px;
+  }
+  .memory-view-picker > .trigger {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .writing-companion {
+    padding-bottom: 8vh;
+  }
+  .companion-sky img {
+    width: 165%;
+    left: -32%;
+  }
+  .memory-page :is(.memory-pad, .album-intro) :is(.primary, .secondary) {
+    padding: 0 12px;
+  }
+  .memory-pad {
+    padding: 16px 12px 12px 15px;
+  }
+}
+@container (max-width:395px) {
+  .memory-cover.compact {
+    height: 160px;
+  }
+  .memory-cover.compact > .pilo-art {
+    top: 1%;
+    height: 65%;
+  }
+  .journal-bar .memory-view-picker .trigger svg:first-child {
+    display: none;
+  }
+  .memory-page .journal-bar .actions {
+    gap: 1px;
+  }
+  .journal-bar .memory-layout-menu > .trigger {
+    padding: 0 6px;
+  }
+  .album-intro {
+    justify-content: flex-end;
+    padding-bottom: 27px;
+  }
+}

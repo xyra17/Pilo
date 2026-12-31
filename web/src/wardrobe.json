@@ -1,0 +1,146 @@
+{
+  "cafe": {
+    "name": "云朵咖啡馆",
+    "desc": "给你留了个可颂，还是热的呢。",
+    "wash": "honey",
+    "collection": "云上日常"
+  },
+  "cat": {
+    "name": "猫咪午睡",
+    "desc": "小声一点呀，它刚刚睡着。",
+    "wash": "mint",
+    "collection": "云上日常"
+  },
+  "sprout": {
+    "name": "小花匠",
+    "desc": "看呀，今天开了第一朵花！",
+    "wash": "mint",
+    "collection": "云上日常"
+  },
+  "baker": {
+    "name": "星星饼干",
+    "desc": "这颗星星可以吃，尝一口？",
+    "wash": "honey",
+    "collection": "云上日常"
+  },
+  "snow": {
+    "name": "初雪",
+    "desc": "差一根胡萝卜，雪人就堆好啦！",
+    "wash": "mist",
+    "collection": "云上日常"
+  },
+  "artist": {
+    "name": "小画家",
+    "desc": "今天的心情，是什么颜色呀？",
+    "wash": "rose",
+    "collection": "云上日常"
+  },
+  "fox": {
+    "name": "秋日小狐",
+    "desc": "这片小枫叶，像不像一顶帽子？",
+    "wash": "honey",
+    "collection": "云上日常"
+  },
+  "music": {
+    "name": "云上小曲",
+    "desc": "听，我把风声也收进来了。",
+    "wash": "mint",
+    "collection": "云上日常"
+  },
+  "post": {
+    "name": "云朵邮差",
+    "desc": "叮咚！这里有一封从云上寄来的信。",
+    "wash": "mist",
+    "collection": "奇妙冒险"
+  },
+  "berry": {
+    "name": "草莓派",
+    "desc": "猜猜看，我藏了几颗草莓？",
+    "wash": "rose",
+    "collection": "奇妙冒险"
+  },
+  "whale": {
+    "name": "乘鲸出海",
+    "desc": "坐稳啦，我们要去看海了！",
+    "wash": "mist",
+    "collection": "奇妙冒险"
+  },
+  "firefly": {
+    "name": "提灯寻光",
+    "desc": "看，萤火虫也带了小灯笼。",
+    "wash": "dusk",
+    "collection": "奇妙冒险"
+  },
+  "sleuth": {
+    "name": "小侦探",
+    "desc": "让我瞧瞧，这是谁的小脚印呀？",
+    "wash": "honey",
+    "collection": "奇妙冒险"
+  },
+  "bamboo": {
+    "name": "熊猫饭团",
+    "desc": "先吃个饭团，再接着玩吧。",
+    "wash": "mint",
+    "collection": "奇妙冒险"
+  },
+  "photo": {
+    "name": "小摄影师",
+    "desc": "咔嚓！这朵云，送给你。",
+    "wash": "mint",
+    "collection": "奇妙冒险"
+  },
+  "kite": {
+    "name": "追风筝",
+    "desc": "风来了！再放长一点线吧。",
+    "wash": "rose",
+    "collection": "奇妙冒险"
+  },
+  "ink": {
+    "name": "黑框眼镜",
+    "desc": "嘿，你回来啦！我是 Pilo。",
+    "wash": "mist",
+    "collection": "经典"
+  },
+  "cloud": {
+    "name": "云端",
+    "desc": "这朵云好软，坐过来一点吧。",
+    "wash": "mist",
+    "collection": "经典"
+  },
+  "reading": {
+    "name": "小书虫",
+    "desc": "再读一页，我们就去睡觉。",
+    "wash": "honey",
+    "collection": "经典"
+  },
+  "scarf": {
+    "name": "围巾",
+    "desc": "围巾系好啦，出去走走吗？",
+    "wash": "rose",
+    "collection": "经典"
+  },
+  "glasses": {
+    "name": "圆框眼镜",
+    "desc": "嗯，这副眼镜怎么样？",
+    "wash": "mint",
+    "collection": "经典"
+  },
+  "greeting": {
+    "name": "招招手",
+    "desc": "嗨，见到你真好！",
+    "wash": "honey",
+    "collection": "经典"
+  },
+  "sitting": {
+    "name": "坐一会儿",
+    "desc": "慢慢来，不着急。我在听呢。",
+    "wash": "mist",
+    "collection": "经典"
+  },
+  "classic": {
+    "name": "初见",
+    "desc": "你好呀，我是 Pilo。",
+    "wash": "dusk",
+    "collection": "经典"
+  }
+}

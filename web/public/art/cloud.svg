@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 156" fill="none">
+ <defs>
+  <radialGradient id="body" cx="34%" cy="20%" r="79%"><stop stop-color="#c0baff"/><stop offset=".59" stop-color="#9b92fc"/><stop offset="1" stop-color="#7568e4"/></radialGradient>
+  <linearGradient id="feet" x2="0" y2="1"><stop stop-color="#7163db"/><stop offset="1" stop-color="#5644b7"/></linearGradient>
+ </defs>
+ <ellipse cx="99" cy="141" rx="43" ry="4" fill="#4135b4" opacity=".1"/>
+ <g transform="rotate(-7 100 80)">
+  <path d="M57 98Q28 75 32 98Q43 126 70 112M147 90Q174 55 171 80Q169 107 138 110" fill="url(#feet)"/>
+  <path d="M71 108Q59 137 79 130L95 113M110 113Q132 141 136 121L133 106" fill="url(#feet)"/>
+  <path d="M93 33Q93 15 113 13Q99 19 101 35" fill="#8879e9"/>
+  <path d="M47 86C47 52 66 28 99 28C132 28 154 52 154 87C154 112 132 121 100 121S47 112 47 86" fill="url(#body)"/>
+  <path d="M64 60Q71 42 93 39" stroke="#e8e5ff" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+  <path d="M63 84C63 65 79 60 100 60S138 66 138 84C138 99 122 108 100 108S63 101 63 84" fill="#f9f9ff"/>
+  <g fill="#242344"><rect x="80" y="75" width="7" height="13" rx="3.5"/><rect x="113" y="75" width="7" height="13" rx="3.5"/></g>
+  <path d="M95 88q5 6 10 0" stroke="#242344" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M73 90h5m44 0h5" stroke="#f4b5ad" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <path d="M159 17q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14" fill="#f6b642"/>
+ <path d="m34 48-8-7m13 1-3-10M166 114l5 4" stroke="#aca4f5" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

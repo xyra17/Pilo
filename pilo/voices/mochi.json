@@ -1,0 +1,23 @@
+{
+  "generator": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "license": "Apache-2.0",
+  "description": "动画玩偶剧里的贪吃小怪兽，声音像一只小黄鸭玩偶会说话，偏高的童声，有趣的小鼻音，像嘴里含着小丸子，圆滚滚、笨拙、毛茸茸、可爱，声音小小的却很有表情。满脸笑意，抑扬顿挫的动画喜剧对白，普通话清楚，近距离干声。",
+  "seed": 912,
+  "temperature": 0.78,
+  "top_p": 0.92,
+  "text": "哇！你看你看，这儿有一朵会打喷嚏的云。嘘，别吵醒它啦。So cute!",
+  "sha256": "4c96a0ef548bcaffd8bf93893301ae6dab1ef46219f503b09fad5e6a2748368f",
+  "performances": {
+    "model": "model.json",
+    "seed": 75,
+    "temperature": 0.72,
+    "top_p": 0.9,
+    "alternate_seeds": {
+      "snow": 12
+    },
+    "character_profile": "mochi",
+    "sample_rate": 24000,
+    "target_lufs_before_limiter": -17.8
+  }
+}
